@@ -1,5 +1,31 @@
-{% extends 'base.html' %}{% block content %}
-<section class="page-hero"><div class="container"><div class="eyebrow">INTERNATIONAL FREIGHT SERVICES</div><h1>Move cargo by the mode that fits the job.</h1><p>From urgent air cargo to full-container ocean freight, cross-border trucking, Eurasian rail and supporting customs or warehouse workflows.</p><div class="hero-actions"><a class="btn btn-primary" href="{% url 'quote' %}">Request a Quote →</a><a class="btn btn-outline" href="{% url 'contact' %}">Discuss a Shipment</a></div></div></section>
-<section class="section-pad"><div class="container"><div class="cards-grid services-grid expanded">{% for s in services %}<a class="service-card reveal" href="{{ s.get_absolute_url }}"><span class="service-number">{{ forloop.counter|stringformat:'02d' }}</span><span class="service-icon">{{ s.icon }}</span><h2>{{ s.name }}</h2><p>{{ s.short_description }}</p>{% if s.features %}<ul class="mini-list">{% for f in s.features|slice:':3' %}<li>✓ {{ f }}</li>{% endfor %}</ul>{% endif %}<span class="text-link">Explore {{ s.name }} →</span></a>{% endfor %}</div></div></section>
-<section class="section-pad surface-section"><div class="container split"><div><div class="eyebrow">MULTIMODAL PLANNING</div><h2>The best route may use more than one mode.</h2><p>International cargo often crosses ports, terminals and borders before final delivery. Lightex can combine air, sea, road or rail legs when that creates a more practical service for the requested time and budget.</p></div><div class="panel"><h3>Start with complete cargo data</h3><ul class="check-list"><li><span>✓</span> Origin and destination</li><li><span>✓</span> Weight, volume and dimensions</li><li><span>✓</span> Commodity and HS code if confirmed</li><li><span>✓</span> Ready date and Incoterm</li><li><span>✓</span> Special handling requirements</li></ul><a class="btn btn-primary full" href="{% url 'quote' %}">Start Quote →</a></div></div></section>
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}reference-services{% endblock %}
+{% block content %}
+<section class="ref-page ref-services-page">
+  <div class="container">
+    <div class="ref-page-intro ref-services-intro">
+      <div>
+        <div class="ref-breadcrumb">Home &gt; Services</div>
+        <h1>Our Services</h1>
+        <p>End-to-end logistics solutions designed to<br class="desktop-only"> meet your business needs.</p>
+      </div>
+      <div class="ref-world-graphic" aria-hidden="true"></div>
+    </div>
+
+    <div class="ref-service-grid six">
+      <a class="ref-service-card ref-service-overlay" href="{% url 'service_detail' 'air-freight' %}"><img src="{% static 'img/mockup/service-air.jpg' %}" alt="Air freight"><div><span class="ref-blue-icon">✈</span><h3>Air Freight</h3><p>Fast, secure and reliable air cargo<br>services worldwide.</p><span>Learn More →</span></div></a>
+      <a class="ref-service-card ref-service-overlay" href="{% url 'service_detail' 'ocean-freight' %}"><img src="{% static 'img/mockup/service-ocean.jpg' %}" alt="Ocean freight"><div><span class="ref-blue-icon">▤</span><h3>Ocean Freight</h3><p>FCL, LCL and special container<br>solutions.</p><span>Learn More →</span></div></a>
+      <a class="ref-service-card ref-service-overlay" href="{% url 'service_detail' 'road-freight' %}"><img src="{% static 'img/mockup/service-road.jpg' %}" alt="Road freight"><div><span class="ref-blue-icon">▱</span><h3>Road Freight</h3><p>FTL and LTL trucking across<br>Europe &amp; Asia.</p><span>Learn More →</span></div></a>
+      <a class="ref-service-card ref-service-overlay" href="{% url 'service_detail' 'rail-freight' %}"><img src="{% static 'img/mockup/service-rail.jpg' %}" alt="Rail freight"><div><span class="ref-blue-icon">▥</span><h3>Rail Freight</h3><p>Efficient China–Europe and<br>Eurasia rail solutions.</p><span>Learn More →</span></div></a>
+      <a class="ref-service-card ref-service-overlay" href="{% url 'service_detail' 'customs-clearance' %}"><img src="{% static 'img/mockup/service-customs.jpg' %}" alt="Customs clearance"><div><span class="ref-blue-icon">▣</span><h3>Customs Clearance</h3><p>Professional customs brokerage<br>in all major ports.</p><span>Learn More →</span></div></a>
+      <a class="ref-service-card ref-service-overlay" href="{% url 'service_detail' 'warehousing' %}"><img src="{% static 'img/mockup/service-warehouse.jpg' %}" alt="Warehousing"><div><span class="ref-blue-icon">⌂</span><h3>Warehousing</h3><p>Secure warehousing and<br>distribution solutions.</p><span>Learn More →</span></div></a>
+    </div>
+
+    <section class="ref-blue-cta">
+      <div><h2>Need a Custom Logistics Solution?</h2><p>Our experts are ready to help you.</p></div>
+      <a class="btn ref-dark-btn" href="{% url 'contact' %}">Contact Us →</a>
+    </section>
+  </div>
+</section>
 {% endblock %}

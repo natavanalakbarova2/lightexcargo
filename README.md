@@ -64,3 +64,16 @@ Demo customer:
 ## Recommended GitHub flow
 
 Create an empty repository named `lightexcargo`, upload this project, then deploy the repository on Render. The included `render.yaml` handles the web service and PostgreSQL database configuration.
+
+## Approved reference frontend
+
+The public marketing frontend has been updated to match the approved Lightex Cargo dark-blue reference mockup dated 2026-08-31. The implementation is coded in Django templates/CSS, with small cropped reference assets stored under `static/img/mockup/` for the exact freight photography used in the approved visual.
+
+Updated public pages:
+- `/` — homepage with hero, quote/tracking panels, service cards, stats and route explorer
+- `/services/` — six-card service grid and CTA
+- `/routes/<slug>/` — route hero, mode strip, quote panel and options table
+- `/tracking/` — tracking hero, recent references, live results and features
+- `/contact/` — office details, map, contact form and office list
+
+`build.sh` now runs `python manage.py seed_initial` after migrations so the required service, route, industry, FAQ and resource records exist on first deployment.

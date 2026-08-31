@@ -1,5 +1,61 @@
-{% extends 'base.html' %}{% block content %}
-<section class="page-hero tracking-hero"><div class="container"><div class="eyebrow">SHIPMENT VISIBILITY</div><h1>Track your shipment.</h1><p>Enter a Lightex tracking number or registered external reference to view customer-visible milestones.</p><form class="tracking-search" method="get" role="search">{{ form.tracking_number }}<button class="btn btn-primary">Track Shipment →</button></form>{% if form.tracking_number.errors %}<div class="field-error tracking-error">{{ form.tracking_number.errors|striptags }}</div>{% endif %}</div></section>
-{% if searched %}<section class="section-pad"><div class="container">{% if blocked %}<div class="empty-state panel"><div class="big-icon">⏳</div><h2>Too many tracking requests</h2><p>Please wait before trying again, or contact support if the shipment is urgent.</p><a class="btn btn-outline" href="mailto:{{ SUPPORT_EMAIL }}">Email Support</a></div>{% elif shipment %}<div class="tracking-result"><div class="tracking-summary panel"><div class="tracking-top"><div><span class="label">Tracking number</span><h2>{{ shipment.tracking_number }}</h2></div><button class="copy-mini" type="button" data-copy-text="{{ shipment.tracking_number }}">Copy</button></div><span class="status status-{{ shipment.status }}">{{ shipment.get_status_display }}</span><div class="progress-track"><span style="width:{{ shipment.progress_percent }}%"></span></div><div class="route-summary"><div><span class="label">Origin</span><b>{{ shipment.origin }}</b></div><span class="arrow">→</span><div><span class="label">Destination</span><b>{{ shipment.destination }}</b></div></div>{% if shipment.current_location %}<div class="current-location"><small>CURRENT LOCATION</small><b>◎ {{ shipment.current_location }}</b></div>{% endif %}<div class="shipment-facts"><div><span>Mode</span><b>{{ shipment.get_mode_display }}</b></div><div><span>ETA</span><b>{% if shipment.eta %}{{ shipment.eta|date:'M j, Y H:i' }}{% else %}To be confirmed{% endif %}</b></div><div><span>Pieces</span><b>{{ shipment.pieces }}</b></div><div><span>Weight</span><b>{% if shipment.weight_kg %}{{ shipment.weight_kg }} kg{% else %}—{% endif %}</b></div></div><p class="tracking-note">Public tracking shows only information approved for customer visibility. Private documents require My Lightex sign-in.</p></div><div class="panel timeline"><div class="panel-title"><h2>Shipment history</h2><span class="badge">LATEST FIRST</span></div>{% for e in shipment.events.all %}<div class="timeline-row event-{{ e.event_type }}"><div class="timeline-dot"></div><div><div class="event-head"><b>{{ e.status }}</b><small>{{ e.occurred_at|date:'M j, Y H:i' }}</small></div>{% if e.location %}<p><strong>{{ e.location }}</strong>{% if e.description %} — {{ e.description }}{% endif %}</p>{% elif e.description %}<p>{{ e.description }}</p>{% endif %}</div></div>{% empty %}<div class="empty-mini"><p class="muted">No customer-visible tracking events have been published yet.</p></div>{% endfor %}</div></div>{% else %}<div class="empty-state panel"><div class="big-icon">⌕</div><h2>Shipment not found</h2><p>Check the reference and try again. Public tracking may also be disabled until the shipment is ready to publish.</p><div class="hero-actions center-actions"><a class="btn btn-primary" href="{% url 'tracking' %}">Try Another Reference</a><a class="btn btn-outline" href="{% url 'contact' %}">Contact Support</a></div></div>{% endif %}</div></section>{% endif %}
-<section class="section-pad compact"><div class="container feature-strip"><div><b>◉ Milestones</b><span>Customer-visible shipment events</span></div><div><b>◎ Global routes</b><span>International freight records</span></div><div><b>▤ References</b><span>Lightex / registered AWB / BL</span></div><div><b>🔒 Privacy</b><span>Documents stay behind sign-in</span></div></div></section>
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}reference-tracking{% endblock %}
+{% block content %}
+<section class="ref-page ref-tracking-page">
+  <div class="container">
+    <div class="ref-tracking-hero">
+      <div>
+        <div class="ref-breadcrumb">Home &gt; Tracking</div>
+        <h1>Track Your Shipment</h1>
+        <p>Enter your tracking number to get real-time<br class="desktop-only"> updates on your shipment.</p>
+        <form class="ref-tracking-search" method="get" role="search">
+          <input name="tracking_number" value="{{ request.GET.tracking_number }}" placeholder="Enter Tracking / BL / AWB / Lightex Reference" aria-label="Tracking number" required>
+          <button class="btn btn-primary">Track Shipment →</button>
+        </form>
+        {% if form.tracking_number.errors %}<div class="field-error tracking-error">{{ form.tracking_number.errors|striptags }}</div>{% endif %}
+      </div>
+      <div class="ref-tracking-photo"><img src="{% static 'img/mockup/tracking-ship.jpg' %}" alt="Container ship at port"></div>
+    </div>
+
+    <section class="ref-recent-trackings">
+      <h2>Recent Tracking</h2>
+      <div class="ref-tracking-list">
+        <div><span>▧</span><b>LX123456789CN</b><small>Shanghai, China&nbsp; → &nbsp;Baku, Azerbaijan</small><em class="blue">In Transit</em></div>
+        <div><span>▧</span><b>LX987654321CN</b><small>Shenzhen, China&nbsp; → &nbsp;Tbilisi, Georgia</small><em class="green">Arrived</em></div>
+        <div><span>▧</span><b>LX564738291CN</b><small>Xi'an, China&nbsp; → &nbsp;Istanbul, Turkey</small><em class="green">Delivered</em></div>
+      </div>
+      {% if user.is_authenticated %}<a class="ref-view-all" href="{% url 'dashboard' %}">View All Trackings →</a>{% else %}<a class="ref-view-all" href="{% url 'login' %}">View All Trackings →</a>{% endif %}
+    </section>
+
+    {% if searched %}
+    <section class="ref-live-result">
+      {% if blocked %}
+        <div class="ref-panel ref-result-message"><h2>Too many tracking requests</h2><p>Please wait before trying again or contact support.</p></div>
+      {% elif shipment %}
+        <div class="tracking-result">
+          <div class="tracking-summary panel">
+            <div class="tracking-top"><div><span class="label">Tracking number</span><h2>{{ shipment.tracking_number }}</h2></div><button class="copy-mini" type="button" data-copy-text="{{ shipment.tracking_number }}">Copy</button></div>
+            <span class="status status-{{ shipment.status }}">{{ shipment.get_status_display }}</span>
+            <div class="progress-track"><span style="width:{{ shipment.progress_percent }}%"></span></div>
+            <div class="route-summary"><div><span class="label">Origin</span><b>{{ shipment.origin }}</b></div><span class="arrow">→</span><div><span class="label">Destination</span><b>{{ shipment.destination }}</b></div></div>
+            {% if shipment.current_location %}<div class="current-location"><small>CURRENT LOCATION</small><b>◎ {{ shipment.current_location }}</b></div>{% endif %}
+            <div class="shipment-facts"><div><span>Mode</span><b>{{ shipment.get_mode_display }}</b></div><div><span>ETA</span><b>{% if shipment.eta %}{{ shipment.eta|date:'M j, Y H:i' }}{% else %}To be confirmed{% endif %}</b></div><div><span>Pieces</span><b>{{ shipment.pieces }}</b></div><div><span>Weight</span><b>{% if shipment.weight_kg %}{{ shipment.weight_kg }} kg{% else %}—{% endif %}</b></div></div>
+          </div>
+          <div class="panel timeline"><div class="panel-title"><h2>Shipment history</h2><span class="badge">LATEST FIRST</span></div>{% for e in shipment.events.all %}<div class="timeline-row event-{{ e.event_type }}"><div class="timeline-dot"></div><div><div class="event-head"><b>{{ e.status }}</b><small>{{ e.occurred_at|date:'M j, Y H:i' }}</small></div>{% if e.location %}<p><strong>{{ e.location }}</strong>{% if e.description %} — {{ e.description }}{% endif %}</p>{% elif e.description %}<p>{{ e.description }}</p>{% endif %}</div></div>{% empty %}<div class="empty-mini"><p class="muted">No customer-visible tracking events have been published yet.</p></div>{% endfor %}</div>
+        </div>
+      {% else %}
+        <div class="ref-panel ref-result-message"><h2>Shipment not found</h2><p>Check the reference and try again. You can also contact Lightex support.</p><a class="btn btn-outline" href="{% url 'contact' %}">Contact Support</a></div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="ref-track-features">
+      <div><span>◉</span><h3>Real-time Updates</h3><p>Get the latest status of<br>your shipment</p></div>
+      <div><span>◎</span><h3>Global Coverage</h3><p>Track shipments<br>worldwide</p></div>
+      <div><span>▧</span><h3>Multiple References</h3><p>Track by BL, AWB or<br>Lightex reference</p></div>
+      <div><span>◌</span><h3>24/7 Support</h3><p>Our team is here to<br>help you anytime</p></div>
+    </section>
+  </div>
+</section>
 {% endblock %}

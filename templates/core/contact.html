@@ -1,4 +1,41 @@
-{% extends 'base.html' %}{% block content %}
-<section class="page-hero"><div class="container"><div class="eyebrow">CONTACT LIGHTEX</div><h1>Talk to a logistics expert.</h1><p>Send your route, cargo or operational question and we will direct it to the relevant commercial or support workflow.</p></div></section>
-<section class="section-pad"><div class="container contact-grid"><div class="contact-stack"><div class="panel contact-info"><span class="overline">GENERAL</span><h2>{{ SITE_SETTINGS.address_line|default:'Baku, Azerbaijan' }}</h2><div class="contact-row"><span>✉</span><div><small>General enquiries</small><a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></div></div><div class="contact-row"><span>↗</span><div><small>Freight quotations</small><a href="mailto:{{ SALES_EMAIL }}">{{ SALES_EMAIL }}</a></div></div><div class="contact-row"><span>◉</span><div><small>Shipment support</small><a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a></div></div>{% if SITE_SETTINGS.phone %}<div class="contact-row"><span>☎</span><div><small>Telephone</small><a href="tel:{{ SITE_SETTINGS.phone|cut:' ' }}">{{ SITE_SETTINGS.phone }}</a></div></div>{% endif %}</div><div class="panel"><h3>Need a freight price?</h3><p class="muted">The quote form captures more cargo details and creates a trackable request reference.</p><a class="btn btn-primary full" href="{% url 'quote' %}">Open Freight Quote →</a></div></div><form class="panel form-card" method="post" novalidate>{% csrf_token %}<input type="hidden" name="source_page" value="{{ request.path }}"><div class="panel-title"><div><span class="overline">MESSAGE</span><h2>Send us a request</h2></div><span class="badge">SECURE</span></div>{% if form.non_field_errors %}<div class="field-error block">{{ form.non_field_errors|striptags }}</div>{% endif %}<div class="form-grid two">{% for field in form %}{% if field.name != 'website' and field.name != 'consent' %}<label{% if field.name == 'message' %} class="span-2"{% endif %}>{{ field.label }}{% if field.field.required %}<span class="required">*</span>{% endif %}{{ field }}{% if field.errors %}<span class="field-error">{{ field.errors|striptags }}</span>{% endif %}</label>{% endif %}{% endfor %}</div>{{ form.website }}<label class="checkbox-label">{{ form.consent }}<span>{{ form.consent.label }} <a href="{% url 'privacy' %}">Privacy Policy</a></span></label>{% if form.consent.errors %}<span class="field-error">{{ form.consent.errors|striptags }}</span>{% endif %}<button class="btn btn-primary full">Send Message →</button></form></div></section>
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}reference-contact{% endblock %}
+{% block content %}
+<section class="ref-page ref-contact-page">
+  <div class="container">
+    <div class="ref-breadcrumb">Home &gt; Contact</div>
+    <div class="ref-contact-heading"><h1>Contact Us</h1><p>We're here to help. Get in touch with our<br class="desktop-only"> logistics experts.</p></div>
+
+    <div class="ref-contact-top">
+      <div class="ref-contact-details">
+        <div class="ref-contact-item"><span>⌖</span><div><b>Head Office</b><p>{{ SITE_SETTINGS.address_line|default:'Baku, Azerbaijan' }}<br>24 Nizami Street, AZ1000</p></div></div>
+        {% if SITE_SETTINGS.phone %}<div class="ref-contact-item"><span>☎</span><div><b>Phone</b><a href="tel:{{ SITE_SETTINGS.phone|cut:' ' }}">{{ SITE_SETTINGS.phone }}</a></div></div>{% endif %}
+        <div class="ref-contact-item"><span>✉</span><div><b>Email</b><a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></div></div>
+        <div class="ref-contact-item"><span>◷</span><div><b>Working Hours</b><p>24/7 Support Available</p></div></div>
+      </div>
+      <div class="ref-contact-map"><img src="{% static 'img/mockup/contact-map.jpg' %}" alt="Lightex Cargo Baku office map"></div>
+    </div>
+
+    <div class="ref-contact-bottom">
+      <form class="ref-contact-form" method="post" novalidate>
+        {% csrf_token %}<input type="hidden" name="source_page" value="{{ request.path }}">{{ form.website }}
+        <h2>Send Us a Message</h2>
+        {% if form.non_field_errors %}<div class="field-error block">{{ form.non_field_errors|striptags }}</div>{% endif %}
+        {% for field in form %}{% if field.name != 'website' and field.name != 'consent' %}<label class="{% if field.name == 'message' %}message-field{% endif %}">{{ field.label }}{{ field }}{% if field.errors %}<span class="field-error">{{ field.errors|striptags }}</span>{% endif %}</label>{% endif %}{% endfor %}
+        <label class="checkbox-label">{{ form.consent }}<span>{{ form.consent.label }} <a href="{% url 'privacy' %}">Privacy Policy</a></span></label>
+        <button class="btn btn-primary full">Send Message →</button>
+      </form>
+      <aside class="ref-offices">
+        <h2>Our Offices</h2>
+        <div><span>🇦🇿</span><b>Azerbaijan</b><small>Baku</small></div>
+        <div><span>🇬🇪</span><b>Georgia</b><small>Tbilisi</small></div>
+        <div><span>🇹🇷</span><b>Turkey</b><small>Istanbul</small></div>
+        <div><span>🇨🇳</span><b>China</b><small>Shanghai</small></div>
+        <div><span>🇳🇱</span><b>Netherlands</b><small>Rotterdam</small></div>
+        <a href="{% url 'network' %}">View All Locations →</a>
+      </aside>
+    </div>
+  </div>
+</section>
 {% endblock %}
