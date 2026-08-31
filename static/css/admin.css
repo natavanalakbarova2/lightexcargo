@@ -1,0 +1,6 @@
+:root { --primary:#0d5fe9; --secondary:#07111f; --accent:#3aa0ff; }
+#header { background:#07111f; color:#fff; }
+#branding h1 a:link, #branding h1 a:visited { color:#fff; font-weight:800; letter-spacing:.06em; }
+.module h2, .module caption, .inline-group h2 { background:#0d5fe9; }
+div.breadcrumbs { background:#0b1a2d; }
+.button, input[type=submit], input[type=button], .submit-row input, a.button { background:#0d5fe9; }

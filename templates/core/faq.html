@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page-hero"><div class="container"><div class="eyebrow">FREIGHT FAQ</div><h1>Answers for planning international cargo.</h1><p>General guidance on quotations, tracking, transport modes, documents and cargo requirements. Shipment-specific regulatory questions should be checked against the actual product and route.</p></div></section>
+<section class="section-pad"><div class="container faq-page">{% for category, items in faq_groups.items %}<section class="faq-group"><div class="faq-group-title"><span>{{ forloop.counter|stringformat:'02d' }}</span><h2>{{ category }}</h2></div><div class="accordion" data-accordion>{% for f in items %}<details class="faq-item"><summary>{{ f.question }}<span>+</span></summary><div><p>{{ f.answer }}</p></div></details>{% endfor %}</div></section>{% endfor %}</div></section>
+<section class="section-pad compact"><div class="container cta"><div><h2>Still have a shipment-specific question?</h2><p>Send the cargo and route details to the Lightex team.</p></div><div><a class="btn btn-light" href="{% url 'contact' %}">Contact Us →</a></div></div></section>
+{% endblock %}

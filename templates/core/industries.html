@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page-hero"><div class="container"><div class="eyebrow">INDUSTRY LOGISTICS</div><h1>Different cargo. Different operating priorities.</h1><p>International freight should reflect the commodity, handling sensitivity, regulatory profile, production impact and delivery requirement—not only origin and destination.</p><a class="btn btn-primary" href="{% url 'quote' %}">Discuss Your Cargo →</a></div></section>
+<section class="section-pad"><div class="container"><div class="industry-grid industry-grid-large">{% for i in industries %}<a class="industry-card reveal" href="{{ i.get_absolute_url }}"><span>{{ i.icon }}</span><div><h2>{{ i.name }}</h2><p>{{ i.short_description }}</p>{% if i.capabilities %}<small>{{ i.capabilities|length }} logistics capabilities</small>{% endif %}</div><b>↗</b></a>{% endfor %}</div></div></section>
+{% endblock %}

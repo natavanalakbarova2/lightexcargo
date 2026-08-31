@@ -1,0 +1,126 @@
+{% load static i18n %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ meta_title|default:SITE_SETTINGS.default_meta_title }}</title>
+  <meta name="description" content="{{ meta_description|default:SITE_SETTINGS.default_meta_description }}">
+  <meta name="robots" content="{{ meta_robots|default:'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' }}">
+  <meta name="theme-color" content="#06111f">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="Lightex Cargo">
+  {% if SITE_SETTINGS.search_console_verification %}<meta name="google-site-verification" content="{{ SITE_SETTINGS.search_console_verification }}">{% endif %}
+  <link rel="canonical" href="{{ canonical_url|default:request.build_absolute_uri }}">
+  {% for item in language_links %}<link rel="alternate" hreflang="{{ item.code }}" href="{{ item.url }}">{% endfor %}
+  {% if language_links %}<link rel="alternate" hreflang="x-default" href="{{ x_default_url|default:canonical_url }}">{% endif %}
+
+  <meta property="og:site_name" content="Lightex Cargo">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ meta_title|default:SITE_SETTINGS.default_meta_title }}">
+  <meta property="og:description" content="{{ meta_description|default:SITE_SETTINGS.default_meta_description }}">
+  <meta property="og:url" content="{{ canonical_url|default:request.build_absolute_uri }}">
+  <meta property="og:locale" content="{% if LANGUAGE_CODE == 'az' %}az_AZ{% elif LANGUAGE_CODE == 'ru' %}ru_RU{% else %}en_US{% endif %}">
+  {% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ meta_title|default:SITE_SETTINGS.default_meta_title }}">
+  <meta name="twitter:description" content="{{ meta_description|default:SITE_SETTINGS.default_meta_description }}">
+
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="manifest" href="{% static 'site.webmanifest' %}">
+  <link rel="preload" href="{% static 'css/site.css' %}" as="style">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <script defer src="{% static 'js/site.js' %}"></script>
+  <script type="application/ld+json">{{ organization_schema_json }}</script>
+  {% if page_schema_json %}<script type="application/ld+json">{{ page_schema_json }}</script>{% endif %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-bg" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="{% url 'home' %}" aria-label="Lightex Cargo home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span><span class="brand-word">LIGHTEX</span><span class="brand-sub">CARGO</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+        <div class="nav-item has-menu">
+          <a href="{% url 'services' %}">Services</a>
+          {% if NAV_SERVICES %}<div class="nav-menu" aria-label="Services submenu">
+            {% for s in NAV_SERVICES %}<a href="{{ s.get_absolute_url }}"><span>{{ s.icon }}</span><span><b>{{ s.name }}</b><small>{{ s.short_description|truncatechars:58 }}</small></span></a>{% endfor %}
+            <a class="nav-menu-all" href="{% url 'services' %}">View all services →</a>
+          </div>{% endif %}
+        </div>
+        <a href="{% url 'routes' %}">Routes</a>
+        <a href="{% url 'industries' %}">Industries</a>
+        <a href="{% url 'network' %}">Network</a>
+        <a href="{% url 'resources' %}">Resources</a>
+        <a href="{% url 'about' %}">About</a>
+        {% if user.is_authenticated %}<a href="{% url 'dashboard' %}">My Lightex</a>{% endif %}
+        {% if user.is_staff %}<a href="{% url 'operations_dashboard' %}">Control</a>{% endif %}
+      </nav>
+
+      <div class="nav-actions">
+        <form action="{% url 'set_language' %}" method="post" class="language-form">
+          {% csrf_token %}<input name="next" type="hidden" value="{{ request.get_full_path }}">
+          <label class="sr-only" for="language-select">Language</label>
+          <select id="language-select" name="language" onchange="this.form.submit()" aria-label="Language">
+            {% get_current_language as CURRENT_LANGUAGE %}
+            <option value="en" {% if CURRENT_LANGUAGE == 'en' %}selected{% endif %}>EN</option>
+            <option value="az" {% if CURRENT_LANGUAGE == 'az' %}selected{% endif %}>AZ</option>
+            <option value="ru" {% if CURRENT_LANGUAGE == 'ru' %}selected{% endif %}>RU</option>
+          </select>
+        </form>
+        <a class="btn btn-outline btn-sm track-top" href="{% url 'tracking' %}">Track</a>
+        <a class="btn btn-primary btn-sm" href="{% url 'quote' %}">Get a Quote</a>
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container messages" aria-live="polite">
+      {% for message in messages %}<div class="message {{ message.tags }}"><span>{{ message }}</span><button type="button" class="message-close" aria-label="Dismiss">×</button></div>{% endfor %}
+    </div>
+  {% endif %}
+
+  <main id="main-content">{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-intro">
+        <a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span><span class="brand-word">LIGHTEX</span><span class="brand-sub">CARGO</span></span></a>
+        <p>International freight coordination across air, ocean, road, rail and multimodal networks.</p>
+        <div class="footer-contact">
+          <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>
+          {% if SITE_SETTINGS.phone %}<a href="tel:{{ SITE_SETTINGS.phone|cut:' ' }}">{{ SITE_SETTINGS.phone }}</a>{% endif %}
+        </div>
+      </div>
+      <div><h4>Freight</h4><a href="{% url 'service_detail' 'air-freight' %}">Air Freight</a><a href="{% url 'service_detail' 'ocean-freight' %}">Ocean Freight</a><a href="{% url 'service_detail' 'road-freight' %}">Road Freight</a><a href="{% url 'service_detail' 'rail-freight' %}">Rail Freight</a><a href="{% url 'service_detail' 'customs-clearance' %}">Customs</a></div>
+      <div><h4>Explore</h4><a href="{% url 'routes' %}">Trade Lanes</a><a href="{% url 'industries' %}">Industries</a><a href="{% url 'network' %}">Network</a><a href="{% url 'resources' %}">Resources</a><a href="{% url 'faq' %}">FAQ</a></div>
+      <div><h4>Customer</h4><a href="{% url 'tracking' %}">Track Shipment</a><a href="{% url 'quote' %}">Get a Quote</a>{% if user.is_authenticated %}<a href="{% url 'dashboard' %}">My Lightex</a><a href="{% url 'profile' %}">Profile</a>{% else %}<a href="{% url 'login' %}">Sign in</a><a href="{% url 'register' %}">Create account</a>{% endif %}<a href="{% url 'contact' %}">Contact</a></div>
+      <div><h4>Company</h4><a href="{% url 'about' %}">About</a><a href="{% url 'privacy' %}">Privacy</a><a href="{% url 'terms' %}">Terms</a>{% if SITE_SETTINGS.linkedin_url %}<a href="{{ SITE_SETTINGS.linkedin_url }}" rel="noopener" target="_blank">LinkedIn ↗</a>{% endif %}</div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© {{ CURRENT_YEAR }} {{ SITE_SETTINGS.legal_name }}. All rights reserved.</span>
+      <span>Global freight forwarding & logistics coordination</span>
+    </div>
+  </footer>
+
+  {% if SITE_SETTINGS.whatsapp %}<a class="floating-contact" href="https://wa.me/{{ SITE_SETTINGS.whatsapp|cut:'+'|cut:' '|cut:'-' }}" target="_blank" rel="noopener" aria-label="Chat with Lightex Cargo on WhatsApp">WA</a>{% endif %}
+  <button class="back-top" type="button" aria-label="Back to top">↑</button>
+  <div class="cookie-banner" data-cookie-banner hidden>
+    <div><b>Privacy notice</b><p>We use essential cookies for secure sign-in and site functionality. Optional analytics can be enabled later from the admin configuration.</p></div>
+    <button class="btn btn-primary btn-sm" type="button" data-cookie-accept>Understood</button>
+  </div>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
