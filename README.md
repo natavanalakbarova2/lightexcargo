@@ -64,3 +64,8 @@ Demo customer:
 ## Recommended GitHub flow
 
 Create an empty repository named `lightexcargo`, upload this project, then deploy the repository on Render. The included `render.yaml` handles the web service and PostgreSQL database configuration.
+
+## Render 500 fix (2026-08-31)
+- Fixed Django template inheritance order in six templates: `{% extends %}` is now the first template tag, with `{% load static %}` immediately after it.
+- Docker startup now runs `python manage.py migrate --noinput` before Gunicorn so a Docker-based Render service cannot start against an unmigrated database.
+- Python-runtime Render deployments continue to run migrations from `build.sh`.
