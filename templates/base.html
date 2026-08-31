@@ -26,7 +26,7 @@
   <meta name="twitter:title" content="{{ meta_title|default:SITE_SETTINGS.default_meta_title }}">
   <meta name="twitter:description" content="{{ meta_description|default:SITE_SETTINGS.default_meta_description }}">
 
-  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="icon" type="image/png" href="{% static 'img/branding/lightex-icon.png' %}">
   <link rel="manifest" href="{% static 'site.webmanifest' %}">
   <link rel="preload" href="{% static 'css/site.css' %}" as="style">
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
@@ -43,9 +43,8 @@
 
   <header class="site-header" id="top">
     <div class="container nav-wrap">
-      <a class="brand" href="{% url 'home' %}" aria-label="Lightex Cargo home">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
-        <span><span class="brand-word">LIGHTEX</span><span class="brand-sub">CARGO</span></span>
+      <a class="brand brand-logo" href="{% url 'home' %}" aria-label="Lightex Cargo home">
+        <img src="{% static 'img/branding/lightex-logo.png' %}" alt="Lightex Cargo" width="240" height="72">
       </a>
 
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
@@ -60,7 +59,7 @@
             <a class="nav-menu-all" href="{% url 'services' %}">View all services →</a>
           </div>{% endif %}
         </div>
-        <a href="{% url 'network' %}">Solutions</a>
+        <a href="{% url 'industries' %}">Solutions</a>
         <a href="{% url 'industries' %}">Industries</a>
         <a href="{% url 'routes' %}">Routes</a>
         <a href="{% url 'about' %}">About</a>
@@ -98,7 +97,9 @@
   <footer class="site-footer">
     <div class="container footer-top">
       <div class="footer-intro">
-        <a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span><span class="brand-word">LIGHTEX</span><span class="brand-sub">CARGO</span></span></a>
+        <a class="brand brand-logo footer-brand" href="{% url 'home' %}" aria-label="Lightex Cargo">
+          <img src="{% static 'img/branding/lightex-logo.png' %}" alt="Lightex Cargo" width="240" height="72" loading="lazy">
+        </a>
         <p>International freight coordination across air, ocean, road, rail and multimodal networks.</p>
         <div class="footer-contact">
           <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>

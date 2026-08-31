@@ -1,53 +1,7 @@
-{% extends 'base.html' %}
 {% load static %}
-{% block body_class %}reference-route{% endblock %}
-{% block content %}
-<section class="ref-page ref-route-page">
-  <div class="container">
-    <div class="ref-route-hero">
-      <div class="ref-route-copy">
-        <div class="ref-breadcrumb">Home &gt; Routes &gt; {{ route.name }}</div>
-        <h1>{{ route.name }}</h1>
-        <p>{{ route.summary|truncatechars:115 }}</p>
-      </div>
-      <img class="ref-baku-photo" src="{% static 'img/mockup/route-baku.jpg' %}" alt="Baku skyline, Azerbaijan">
-    </div>
-
-    <div class="ref-route-strip">
-      {% for m in modes %}
-        <a href="{% url 'quote' %}?origin={{ route.origin|urlencode }}&destination={{ route.destination|urlencode }}&mode={{ m.key }}">
-          <span class="ref-route-mode-icon">{% if m.key == 'air' %}✈{% elif m.key == 'rail' %}▥{% elif m.key == 'road' %}▱{% else %}▤{% endif %}</span>
-          <b>{{ m.name }}</b><small>{{ m.time }}</small>
-        </a>
-      {% endfor %}
-    </div>
-
-    <div class="ref-route-main-grid">
-      <div class="ref-route-overview">
-        <h2>Route Overview</h2>
-        <p>Lightex Cargo offers multiple transport options from all major cities in {{ route.origin }} to {{ route.destination }} with seamless connections, competitive rates and dedicated support.</p>
-        <ul>
-          <li>✓ Door-to-door delivery</li>
-          <li>✓ Customs clearance included</li>
-          <li>✓ Real-time tracking</li>
-          <li>✓ Competitive pricing</li>
-        </ul>
-      </div>
-      <form class="ref-route-quote" action="{% url 'quote' %}" method="get">
-        <h2>Get a Quote for This Route</h2>
-        <div class="ref-form-row two"><label>From<select name="origin"><option>{{ route.origin }}, China</option><option>{{ route.origin }}</option></select></label><label>To<select name="destination"><option>{{ route.destination }}</option></select></label></div>
-        <div class="ref-form-row two"><label>Cargo Type<select name="cargo_type"><option>General Cargo</option><option>Industrial Equipment</option><option>Electronics</option></select></label><label>Weight (kg)<input name="weight_kg" value="1000"></label></div>
-        <input type="hidden" name="mode" value="multi">
-        <button class="btn btn-primary full">Get Rate →</button>
-      </form>
-    </div>
-
-    <section class="ref-shipping-options">
-      <h2>Popular Shipping Options</h2>
-      <div class="table-wrap ref-table-wrap"><table><thead><tr><th>Mode</th><th>Transit Time</th><th>Frequency</th><th>Best For</th></tr></thead><tbody>
-        {% for m in modes %}<tr><td>{{ m.name }}</td><td>{{ m.time }}</td><td>{% if m.key == 'air' %}Daily{% elif m.key == 'rail' %}2–3 times / week{% elif m.key == 'road' %}Daily{% else %}Weekly{% endif %}</td><td>{{ m.best|truncatechars:36 }}</td></tr>{% endfor %}
-      </tbody></table></div>
-    </section>
-  </div>
-</section>
+{% extends 'base.html' %}{% block content %}
+<section class="page-hero route-detail-hero"><div class="container split"><div><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>›</span><a href="{% url 'routes' %}">Routes</a><span>›</span><b>{{ route.name }}</b></nav><div class="eyebrow">TRADE LANE</div><h1>{{ route.origin }} <span class="title-arrow">→</span> {{ route.destination }}</h1><p>{{ route.summary }}</p><div class="hero-actions"><a href="{% url 'quote' %}?origin={{ route.origin|urlencode }}&destination={{ route.destination|urlencode }}&mode=multi" class="btn btn-primary">Get Route Quote →</a><a href="{% url 'contact' %}" class="btn btn-outline">Ask an Expert</a></div></div><div class="city-visual photo-visual"><img src="{% static 'img/mockup/route-baku.jpg' %}" alt="Baku skyline for route destination" width="1200" height="680"><div class="route-hero-modes"><div><b>Air Freight</b><small>3–7 days</small></div><div><b>Rail Freight</b><small>15–22 days</small></div><div><b>Road Freight</b><small>18–25 days</small></div><div><b>Sea Freight</b><small>30–40 days</small></div></div></div></div></section>
+<section class="section-pad"><div class="container"><div class="section-head"><div><div class="eyebrow">PLANNING OPTIONS</div><h2>Compare speed, handling and cost.</h2><p>These are indicative planning ranges only. Request a live commercial review for the shipment date.</p></div></div><div class="table-wrap"><table><thead><tr><th>Mode</th><th>Indicative transit</th><th>Best suited to</th><th>Action</th></tr></thead><tbody>{% for m in modes %}<tr><td><b>{{ m.name }}</b></td><td>{{ m.time }}</td><td>{{ m.best }}</td><td><a class="text-link" href="{% url 'quote' %}?origin={{ route.origin|urlencode }}&destination={{ route.destination|urlencode }}&mode={{ m.key }}">Get rate →</a></td></tr>{% endfor %}</tbody></table></div></div></section>
+<section class="section-pad surface-section"><div class="container split"><div><div class="eyebrow">ROUTE PREPARATION</div><h2>What helps us price this lane correctly.</h2><p>The pickup city and final delivery location can change the best gateway. Package dimensions, cargo value, Incoterm and ready date can also change the recommended mode.</p></div><div class="panel">{% for h in route.highlights %}<div class="check-row"><span>✓</span>{{ h }}</div>{% empty %}<div class="check-row"><span>✓</span>Door-to-door route planning</div><div class="check-row"><span>✓</span>Commercial and document review</div><div class="check-row"><span>✓</span>Shipment milestone visibility</div>{% endfor %}</div></div></section>
+<section class="section-pad"><div class="container cta"><div><div class="eyebrow">{{ route.origin|upper }} → {{ route.destination|upper }}</div><h2>Get a shipment-specific option.</h2><p>Tell us the cargo, weight, dimensions and ready date.</p></div><div><a class="btn btn-light" href="{% url 'quote' %}?origin={{ route.origin|urlencode }}&destination={{ route.destination|urlencode }}">Request Rate →</a></div></div></section>
 {% endblock %}

@@ -1,4 +1,11 @@
 {% extends "admin/base.html" %}
 {% load static %}
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% endblock %}
-{% block branding %}<h1 id="site-name"><a href="{% url 'admin:index' %}">LIGHTEX CARGO · CONTROL CENTER</a></h1>{% endblock %}
+{% block branding %}
+<h1 id="site-name">
+  <a href="{% url 'admin:index' %}" style="display:flex;align-items:center;gap:14px;">
+    <img src="{% static 'img/branding/lightex-logo.png' %}" alt="Lightex Cargo" style="height:36px;width:auto;display:block;">
+    <span>CONTROL CENTER</span>
+  </a>
+</h1>
+{% endblock %}
